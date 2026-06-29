@@ -5,6 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.AnyDiscriminatorImplicitValues;
@@ -14,6 +15,7 @@ import org.springframework.boot.autoconfigure.web.WebProperties;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
+@Builder
 public class AppUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,5 +23,5 @@ public class AppUser {
     private String name;
     private String username;
     private String password;
-    private Role role;
+    private String role;
 }

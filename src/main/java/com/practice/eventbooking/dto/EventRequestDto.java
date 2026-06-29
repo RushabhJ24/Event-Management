@@ -16,8 +16,9 @@ public class EventRequestDto {
     private String venue;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy")
     private LocalDate eventDate;
-    @NotBlank
+//    @NotBlank
     private Integer totalSeats;
-    @NotBlank
+    private Integer availableSeats;
+//    @NotBlank
     private Double ticketPrice;
 }

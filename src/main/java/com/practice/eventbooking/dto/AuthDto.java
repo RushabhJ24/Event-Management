@@ -1,10 +1,11 @@
 package com.practice.eventbooking.dto;
 
-import com.practice.eventbooking.entity.Role;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
 
+@Data
 public class AuthDto {
     @NotBlank
     private String username;
@@ -12,6 +13,4 @@ public class AuthDto {
     @Min(6)
     @Max(15)
     private String password;
-    @NotBlank
-    private Role role;
 }
