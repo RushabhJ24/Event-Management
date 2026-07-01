@@ -11,6 +11,7 @@ import org.hibernate.annotations.AnyDiscriminatorImplicitValues;
 import org.springframework.boot.autoconfigure.web.WebProperties;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Data
 @NoArgsConstructor
@@ -24,6 +25,7 @@ public class Event {
     private String description;
     private String venue;
     private LocalDate eventDate;
+    private LocalTime eventTime;
     private Integer totalSeats;
     private Integer availableSeats;
     private Double ticketPrice;

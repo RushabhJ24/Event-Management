@@ -1,13 +1,17 @@
 package com.practice.eventbooking.controller;
 
 import com.practice.eventbooking.dto.AuthDto;
+import com.practice.eventbooking.dto.BookingResponseDto;
+import com.practice.eventbooking.dto.EventResponseDto;
 import com.practice.eventbooking.entity.AppUser;
+import com.practice.eventbooking.service.BookingService;
 import com.practice.eventbooking.service.JwtService;
 import com.practice.eventbooking.service.UserInfoService;
 
 import com.practice.eventbooking.entity.AppUser;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -18,6 +22,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.Collections;
 
 @RestController
@@ -27,15 +32,11 @@ public class UserController {
 
     private final UserInfoService service;
 
-//    public UserController(UserInfoService service, JwtService jwtService, AuthenticationManager authenticationManager) {
-//        this.service = service;
-//        this.jwtService = jwtService;
-//        this.authenticationManager = authenticationManager;
-//    }
-
     private final JwtService jwtService;
 
     private final AuthenticationManager authenticationManager;
+
+    private final BookingService bookingService;
 
     @GetMapping("/welcome")
     public String welcome() {
@@ -56,7 +57,6 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Login Failed");
     }
 
-    // Removed the role checks here as they are already managed in SecurityConfig
 
     @PostMapping("/generateToken")
     public String authenticateAndGetToken(@RequestBody AuthDto authRequest) {
@@ -68,5 +68,12 @@ public class UserController {
         } else {
             throw new UsernameNotFoundException("Invalid user request!");
         }
+    }
+
+    @GetMapping("/getAllBookings")
+    public ResponseEntity<?> getAllBookings(@RequestParam(defaultValue = "0") int page,
+                                            @RequestParam(defaultValue = "2") int size){
+        Page<BookingResponseDto> bookingResponseDtoList = bookingService.getAllBookings(page, size);
+        return ResponseEntity.status(HttpStatus.OK).body(bookingResponseDtoList);
     }
 }

@@ -17,11 +17,11 @@ public class Booking {
                 CANCELLED
     }
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String bookingId;
     private LocalDateTime bookingDate;
     private Integer noOfTickets;
     private Double totalAmount;
+    @Enumerated(EnumType.STRING)
     private Status status;
     @ManyToOne
     @JoinColumn(name = "user_id")

@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Builder
 @Data
@@ -16,6 +17,7 @@ public class EventResponseDto {
     private String description;
     private String venue;
     private LocalDate eventDate;
+    private LocalTime eventTime;
     private Integer availableSeats;
     private Double ticketPrice;
 }

@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Data
 public class EventRequestDto {
@@ -16,9 +17,13 @@ public class EventRequestDto {
     private String venue;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy")
     private LocalDate eventDate;
+    @JsonFormat(pattern = "hh:mm a")
+    @NotBlank
+    private LocalTime eventTime;
 //    @NotBlank
+    @NotBlank
     private Integer totalSeats;
     private Integer availableSeats;
-//    @NotBlank
+    @NotBlank
     private Double ticketPrice;
 }

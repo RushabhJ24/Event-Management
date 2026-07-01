@@ -33,10 +33,11 @@ public class EventService {
         event.setTotalSeats(eventRequestDto.getTotalSeats());
         event.setAvailableSeats(eventRequestDto.getTotalSeats());
         event.setTicketPrice(eventRequestDto.getTicketPrice());
+        event.setEventTime(eventRequestDto.getEventTime());
         Event save = eventRepo.save(event);
 
         EventResponseDto responseDto = new EventResponseDto(save.getName(),
-                save.getDescription(), save.getVenue(), save.getEventDate(),
+                save.getDescription(), save.getVenue(), save.getEventDate(), save.getEventTime(),
                 save.getAvailableSeats(), save.getTicketPrice());
 
         return responseDto;
@@ -54,6 +55,7 @@ public class EventService {
                 .description(event.getDescription())
                 .venue(event.getVenue())
                 .eventDate(event.getEventDate())
+                .eventTime(event.getEventTime())
                 .availableSeats(event.getAvailableSeats())
                 .ticketPrice(event.getTicketPrice()).build();
     }
@@ -68,6 +70,7 @@ public class EventService {
         event1.setDescription(eventRequestDto.getDescription());
         event1.setVenue(eventRequestDto.getVenue());
         event1.setEventDate(eventRequestDto.getEventDate());
+        event1.setEventTime(eventRequestDto.getEventTime());
         event1.setTotalSeats(eventRequestDto.getTotalSeats());
         event1.setAvailableSeats(eventRequestDto.getAvailableSeats());
         event1.setTicketPrice(eventRequestDto.getTicketPrice());
