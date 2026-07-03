@@ -55,7 +55,7 @@ public class TicketReportService {
         params.put("eventName", booking.getEvent().getName().toUpperCase());
         params.put("eventDate", String.valueOf(booking.getEvent().getEventDate()));
         params.put("eventTime", booking.getEvent().getEventTime().format(DateTimeFormatter.ofPattern("hh:mm a")));
-        params.put("eventAttendee", booking.getUser().getUsername().toUpperCase());
+        params.put("eventAttendee", booking.getUser().getUsername());
         params.put("noOfTickets", String.valueOf(booking.getNoOfTickets()));
         params.put("eventPrice", String.valueOf(booking.getTotalAmount()));
         params.put("venue", booking.getEvent().getVenue());

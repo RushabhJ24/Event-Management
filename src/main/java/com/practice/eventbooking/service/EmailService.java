@@ -45,17 +45,13 @@ public class EmailService {
             byte[] pdfBytes = Base64.getDecoder().decode(pdfBase64);
 
 
-            System.out.println("PDF Size = " + pdfBytes.length + " bytes");
-            System.out.println("PDF Size = " + (pdfBytes.length / 1024.0) + " KB");
-
-
             ByteArrayResource pdfAttachment =
                     new ByteArrayResource(pdfBytes);
 
-//            helper.addAttachment(
-//                    "Ticket-" + bookingId + ".pdf",
-//                    pdfAttachment
-//            );
+            helper.addAttachment(
+                    "Ticket-" + bookingId + ".pdf",
+                    pdfAttachment
+            );
 
             mailSender.send(message);
 

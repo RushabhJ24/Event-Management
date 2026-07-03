@@ -15,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -23,6 +24,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
@@ -36,7 +38,8 @@ public class BookingService {
     private final TicketReportService ticketReportService;
     private final EmailService emailService;
 
-    public String createBooking(BookTicketDto bookTicketDto,
+    @Async
+    public Map<String,String> createBooking(BookTicketDto bookTicketDto,
                                             Long eventId, String username) throws Exception {
         Booking booking = new Booking();
         Optional<Event> event = eventRepo.findById(eventId);
@@ -75,7 +78,7 @@ public class BookingService {
                 
                 <h2>Booking Confirmed ✅</h2>
                 
-                <p>Dear Customer,</p>
+                <p>Dear %s,</p>
                 
                 <p>
                     Thank you for booking your ticket for
@@ -111,6 +114,7 @@ public class BookingService {
                 </html>
                 """
                 .formatted(
+                        finalBooking.getUser().getName(),
                         finalBooking.getEvent().getName(),
                         finalBooking.getBookingId(),
                         finalBooking.getEvent().getName(),
@@ -135,8 +139,15 @@ public class BookingService {
         LocalDate bookingDate = LocalDate.from(bookTicketDto.getCreatedAt());
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         String formattedDate = bookingDate.format(formatter);
-        return "Booking for " + formattedDate +" for the event "
-                + event.get().getName() + " done successfully with booking id " + finalBooking.getBookingId();
+        return Map.of(
+                "BookingId : " , finalBooking.getBookingId(),
+                "Event Name : ", finalBooking.getEvent().getName(),
+                "Event Date : ", String.valueOf(finalBooking.getEvent().getEventDate()),
+                "Booking Date : ", String.valueOf(finalBooking.getBookingDate())
+
+        );
+//        return "Booking for " + formattedDate +" for the event "
+//                + event.get().getName() + " done successfully with booking id " + finalBooking.getBookingId();
     }
 
     @Transactional

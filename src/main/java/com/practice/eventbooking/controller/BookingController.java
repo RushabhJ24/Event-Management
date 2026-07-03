@@ -10,6 +10,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/auth/common")
@@ -25,7 +27,7 @@ public class BookingController {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
 
-        String booking = null;
+        Map<String, String> booking = null;
         try {
             booking = bookingService.createBooking(request, eventId, username);
         } catch (Exception e) {

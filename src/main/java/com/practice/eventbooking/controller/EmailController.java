@@ -1,23 +1,25 @@
 package com.practice.eventbooking.controller;
 
 import com.practice.eventbooking.service.EmailService;
+import jakarta.mail.Transport;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.mail.SimpleMailMessage;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.mail.javamail.JavaMailSender;
 
 @RestController
 @RequestMapping("/email")
+@RequiredArgsConstructor
 public class EmailController {
 
-    @Autowired
-    private EmailService emailService;
+    private final EmailService emailService;
 
     @PostMapping("/send")
     public String sendMail(
+            @RequestParam String name,
             @RequestParam String pdfBase64,
             @RequestParam String bookingId,
             @RequestParam String eventName,
@@ -36,7 +38,7 @@ public class EmailController {
                 
                 <h2>Booking Confirmed ✅</h2>
                 
-                <p>Dear Customer,</p>
+                <p>Dear %s,</p>
                 
                 <p>
                     Thank you for booking your ticket for
@@ -72,6 +74,7 @@ public class EmailController {
                 </html>
                 """
                 .formatted(
+                        name,
                         eventName,
                         bookingId,
                         eventName,
